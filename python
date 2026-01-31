@@ -1,0 +1,49 @@
+from pptx import Presentation
+from pptx.util import Inches, Pt
+
+prs = Presentation()
+
+def add_slide(title_text, body_text):
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = title_text
+    slide.placeholders[1].text = body_text
+
+# Slide 1 – Intro
+slide = prs.slides.add_slide(prs.slide_layouts[0])
+slide.shapes.title.text = "I made something for you 💖"
+slide.placeholders[1].text = "Click to begin our future…"
+
+# Slide 2 – Wedding
+add_slide(
+    "💍 Our Wedding",
+    "I don’t just dream of a wedding.\nI dream of forever with you."
+)
+
+# Slide 3 – Travel
+add_slide(
+    "🌍 Traveling the World",
+    "Every country.\nEvery adventure.\nAs long as it’s with you."
+)
+
+# Slide 4 – Dream PC
+add_slide(
+    "💻 Your Dream Setup",
+    "I believe in you.\nI believe in everything you want to build."
+)
+
+# Slide 5 – Gaming
+add_slide(
+    "🎮 Player Two Forever",
+    "Life is better when I’m on your team."
+)
+
+# Slide 6 – Final
+add_slide(
+    "💖 One Last Thing",
+    "I don’t just love your dreams.\nI love that I’m in them."
+)
+
+path = "/mnt/data/Our_Future_Surprise_Presentation.pptx"
+prs.save(path)
+
+path
